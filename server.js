@@ -3,7 +3,8 @@ const express=require("express"),helmet=require("helmet"),rateLimit=require("exp
 const app=express();app.set("trust proxy",1);app.use(helmet({contentSecurityPolicy:false}));app.use(express.json({limit:"30kb"}));app.use("/api/",rateLimit({windowMs:60000,max:60,standardHeaders:true,legacyHeaders:false}));
 const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL.includes("localhost")?false:{rejectUnauthorized:false},max:5,connectionTimeoutMillis:10000}):null;
 const db=(q,p=[])=>{if(!pool)throw Error("DATABASE_NOT_CONFIGURED");return pool.query(q,p)};
-const adminPasswordHash=process.env.ADMIN_PASSWORD_HASH||(process.env.ADMIN_PASSWORD?bcrypt.hashSync(process.env.ADMIN_PASSWORD,12):null);\nconst adminReady=()=>!!(process.env.ADMIN_USERNAME&&adminPasswordHash&&process.env.JWT_SECRET);
+const adminPasswordHash=process.env.ADMIN_PASSWORD_HASH||(process.env.ADMIN_PASSWORD?bcrypt.hashSync(process.env.ADMIN_PASSWORD,12):null);
+const adminReady=()=>!!(process.env.ADMIN_USERNAME&&adminPasswordHash&&process.env.JWT_SECRET);
 const auth=(req,res,next)=>{try{const t=(req.headers.authorization||"").split(" ")[1] || "";req.admin=jwt.verify(t,process.env.JWT_SECRET,{issuer:"miss-kinshasa-2027"});next()}catch(_){res.status(401).json({error:"unauthorized"})}};
 const candidate=b=>({number:Number(b.number),name:String(b.full_name||"").trim(),bio:String(b.biography||"").trim(),photo:b.photo_url?String(b.photo_url).trim():null});
 const valid=c=>Number.isInteger(c.number)&&c.number>0&&c.name&&c.name.length<=160&&c.bio.length<=5000&&(!c.photo||/^https:\\/\\//i.test(c.photo));
