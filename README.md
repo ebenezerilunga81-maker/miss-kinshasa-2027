@@ -2,16 +2,13 @@
 Plateforme du concours MISS KINSHASA 2027. Devise : CDF. Paiement prévu : Vodacom M-PESA RDC exclusivement.
 
 ## État
-Site public déployé sur Render. Espace d'administration ajouté pour gérer les candidates, consulter les statistiques et les transactions. Les votes sont payants uniquement. Les paiements restent désactivés jusqu'à validation du compte marchand et de l'intégration officielle Vodacom RDC.
+Site public et espace d'administration en cours de déploiement sur Render. L'administration permet de gérer les candidates, consulter les statistiques et les transactions. Les paiements restent désactivés jusqu'à validation du compte marchand et de l'intégration officielle Vodacom RDC.
 
 ## Configuration serveur
 - DATABASE_URL : base PostgreSQL dédiée.
 - ADMIN_USERNAME : identifiant administrateur.
-- ADMIN_PASSWORD_HASH : hash bcrypt, jamais de mot de passe en clair.
+- ADMIN_PASSWORD : mot de passe fort administrateur (le serveur le transforme en hash bcrypt au démarrage), ou ADMIN_PASSWORD_HASH déjà calculé.
 - JWT_SECRET : secret aléatoire long (32 caractères minimum).
-
-Générer un hash : `node -e "require('bcryptjs').hash(process.argv[1],12).then(console.log)" "VOTRE_MOT_DE_PASSE"`
-Exécuter `schema.sql` sur la base dédiée.
 
 ## Pages
 - / : site public
