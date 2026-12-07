@@ -4,7 +4,7 @@ const app=express();app.set("trust proxy",1);app.use(helmet({contentSecurityPoli
 const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL.includes("localhost")?false:{rejectUnauthorized:false},max:5,connectionTimeoutMillis:10000}):null;
 const db=(q,p=[])=>{if(!pool)throw Error("DATABASE_NOT_CONFIGURED");return pool.query(q,p)};
 const adminReady=()=>!!(process.env.ADMIN_USERNAME&&process.env.ADMIN_PASSWORD_HASH&&process.env.JWT_SECRET);
-const auth=(req,res,next)=>{try{const t=(req.headers.authorization||"").replace(/^Bearer\\s+/i,"");req.admin=jwt.verify(t,process.env.JWT_SECRET,{issuer:"miss-kinshasa-2027"});next()}catch(_){res.status(401).json({error:"unauthorized"})}};
+const auth=(req,res,next)=>{try{const t=(req.headers.authorization||"").split(" ")[1] || "";req.admin=jwt.verify(t,process.env.JWT_SECRET,{issuer:"miss-kinshasa-2027"});next()}catch(_){res.status(401).json({error:"unauthorized"})}};
 const candidate=b=>({number:Number(b.number),name:String(b.full_name||"").trim(),bio:String(b.biography||"").trim(),photo:b.photo_url?String(b.photo_url).trim():null});
 const valid=c=>Number.isInteger(c.number)&&c.number>0&&c.name&&c.name.length<=160&&c.bio.length<=5000&&(!c.photo||/^https:\\/\\//i.test(c.photo));
 app.get("/api/health",async(_,res)=>{try{if(pool)await db("SELECT 1");res.json({ok:true,database:!!pool,adminConfigured:adminReady(),paymentsEnabled:false})}catch(_){res.status(503).json({ok:false,error:"database_unavailable"})}});
