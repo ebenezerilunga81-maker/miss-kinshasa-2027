@@ -2,6 +2,49 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d1b"><meta name="description" content="Découvrez les candidates de MISS KINSHASA 2027 et votez pour votre favorite."><title>MISS KINSHASA 2027 — Vote officiel</title>
 <style>
 :root{--bg:#090d1b;--panel:#11182b;--gold:#d8b56d;--gold2:#f2dda7;--muted:#aab1c2;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}.top{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;background:#090d1beF;position:sticky;top:0;z-index:5}.brand{font-family:Georgia,serif;letter-spacing:3px;color:var(--gold2);font-size:20px}.brand small{display:block;font:10px system-ui;letter-spacing:4px;color:#fff9;margin-top:4px}.nav{font-size:13px;color:#e7e1d4}.hero{min-height:560px;padding:100px 8% 80px;background:linear-gradient(90deg,#090d1b 5%,#090d1bdb 48%,#090d1b40),radial-gradient(ellipse at 80% 45%,#69502a 0,#222035 35%,#090d1b 72%);display:flex;align-items:center}.hero-inner{max-width:720px}.eyebrow{color:var(--gold);letter-spacing:5px;font-size:12px;font-weight:700}.hero h1{font:clamp(48px,8vw,92px)/.98 Georgia,serif;margin:22px 0;color:var(--gold2);font-weight:400}.hero p{max-width:540px;color:#d0d2dc;line-height:1.8}.btn{display:inline-block;margin-top:22px;background:linear-gradient(120deg,#b58b45,#f1d99c);color:#171321;border:0;padding:15px 25px;font-weight:800;letter-spacing:1px;cursor:pointer}.section{padding:70px 7%}.section h2{text-align:center;font:42px Georgia,serif;color:var(--gold2);font-weight:400;margin:0 0 12px}.intro{text-align:center;color:var(--muted);margin:0 auto 36px;max-width:650px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}.card{background:var(--panel);border:1px solid #d8b56d30;overflow:hidden}.portrait{height:285px;background:linear-gradient(145deg,#27283b,#141a2b);display:flex;align-items:center;justify-content:center;color:#d8b56d88;font:54px Georgia,serif}.cardbody{padding:20px}.tag{color:var(--gold);font-size:11px;letter-spacing:2px}.card h3{font:25px Georgia,serif;margin:8px 0}.votes{color:var(--muted);font-size:13px}.vote{width:100%;margin-top:16px;padding:12px;background:transparent;color:var(--gold2);border:1px solid var(--gold);cursor:pointer;font-weight:700}.vote:hover{background:var(--gold);color:#111}.notice{margin:25px auto 0;max-width:760px;padding:18px;border:1px solid #d8b56d55;color:#d7d9e2;background:#11182b;text-align:center;line-height:1.6}.footer{padding:30px;text-align:center;border-top:1px solid #ffffff18;color:#8d94a6;font-size:12px;letter-spacing:1px}.modal{display:none;position:fixed;inset:0;background:#000b;z-index:9;align-items:center;justify-content:center;padding:20px}.modalbox{width:min(440px,100%);background:#11182b;border:1px solid var(--gold);padding:28px}.modalbox h3{font:28px Georgia,serif;color:var(--gold2)}.modalbox input{width:100%;padding:13px;margin:8px 0;background:#080d1b;border:1px solid #ffffff30;color:white}.close{float:right;cursor:pointer;color:var(--gold)}@media(max-width:600px){.hero{min-height:500px;padding:70px 7%}.top{padding:15px 5%}.nav{font-size:11px}.section{padding:55px 5%}}
+
+/* Mobile-first refinements */
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+button,a,input{touch-action:manipulation}
+img{display:block;max-width:100%}
+@media(max-width:768px){
+  .top{min-height:64px;padding:12px 5%;gap:12px}
+  .brand{font-size:17px;letter-spacing:2px;white-space:nowrap}
+  .brand small{font-size:9px;letter-spacing:3px}
+  .nav{font-size:10px;letter-spacing:.4px;text-align:right;line-height:1.5;max-width:145px}
+  .hero{min-height:480px;padding:72px 6% 62px;background:linear-gradient(90deg,#090d1bf5 0%,#090d1bd9 65%,#090d1b99 100%),radial-gradient(ellipse at 85% 35%,#69502a 0,#222035 42%,#090d1b 78%)}
+  .hero-inner{width:100%}
+  .eyebrow{font-size:10px;letter-spacing:3px;line-height:1.7}
+  .hero h1{font-size:clamp(50px,14vw,76px);margin:18px 0}
+  .hero p{font-size:15px;line-height:1.75}
+  .btn{min-height:48px;padding:15px 18px;font-size:12px;text-align:center}
+  .section{padding:52px 5%}
+  .section h2{font-size:34px}
+  .intro{font-size:14px;margin-bottom:26px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card{border-radius:10px}
+  .portrait{height:clamp(155px,48vw,245px)}
+  .cardbody{padding:13px}
+  .tag{font-size:9px;letter-spacing:1px}
+  .card h3{font-size:clamp(17px,4.6vw,22px);line-height:1.2;overflow-wrap:anywhere}
+  .votes{font-size:11px}
+  .vote{min-height:44px;margin-top:12px;padding:10px 6px;font-size:10px;letter-spacing:.3px}
+  .notice{font-size:13px;padding:15px;margin-top:18px}
+  .footer{padding:24px 6%;font-size:10px;line-height:1.7}
+  .modal{align-items:flex-end;padding:0}
+  .modalbox{width:100%;max-height:88dvh;overflow:auto;border-radius:18px 18px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));border-bottom:0}
+  .modalbox h3{font-size:25px;margin-top:12px}
+  .modalbox input{min-height:48px;font-size:16px;border-radius:7px}
+  .modalbox .btn{font-size:12px}
+}
+@media(max-width:380px){
+  .nav{max-width:118px;font-size:9px}
+  .brand{font-size:15px}
+  .grid{gap:9px}
+  .cardbody{padding:10px}
+  .vote{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <header class="top"><a class="brand" href="#">MISS KINSHASA<small>ÉDITION 2027</small></a><div class="nav">LE CONCOURS &nbsp; • &nbsp; LES CANDIDATES &nbsp; • &nbsp; VOTE OFFICIEL</div></header>
 <main><section class="hero"><div class="hero-inner"><div class="eyebrow">ÉDITION 2027 · BEAUTÉ · TALENT · ÉLÉGANCE</div><h1>MISS<br>KINSHASA<br>2027</h1><p>La beauté de Kinshasa s'exprime, le talent se révèle. Découvrez les candidates et soutenez votre favorite grâce au vote officiel.</p><a class="btn" href="#candidates">DÉCOUVRIR LES CANDIDATES</a></div></section>
