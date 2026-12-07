@@ -1,27 +1,23 @@
 # MISS KINSHASA 2027
-Plateforme web de concours et de vote payant, en français.
+Plateforme du concours MISS KINSHASA 2027. Devise : CDF. Paiement prévu : Vodacom M-PESA RDC exclusivement.
 
-## Stack
-- Node.js 20 / Express
-- PostgreSQL
-- Frontend responsive
-- Intégration prévue : Vodacom M-PESA RDC
+## État
+Site public déployé sur Render. Espace d'administration ajouté pour gérer les candidates, consulter les statistiques et les transactions. Les votes sont payants uniquement. Les paiements restent désactivés jusqu'à validation du compte marchand et de l'intégration officielle Vodacom RDC.
 
-## Démarrage
-1. Copier .env.example vers .env et renseigner DATABASE_URL.
-2. Installer les dépendances : npm install
-3. Exécuter schema.sql dans la base PostgreSQL.
-4. Lancer : npm start
+## Configuration serveur
+- DATABASE_URL : base PostgreSQL dédiée.
+- ADMIN_USERNAME : identifiant administrateur.
+- ADMIN_PASSWORD_HASH : hash bcrypt, jamais de mot de passe en clair.
+- JWT_SECRET : secret aléatoire long (32 caractères minimum).
 
-## Déploiement Render
-- Runtime : Node
-- Build : npm install
-- Start : npm start
-- Region suggérée : Frankfurt
-- Ajouter DATABASE_URL dans les variables d'environnement.
+Générer un hash : `node -e "require('bcryptjs').hash(process.argv[1],12).then(console.log)" "VOTRE_MOT_DE_PASSE"`
+Exécuter `schema.sql` sur la base dédiée.
 
-## Paiements
-Les paiements réels restent désactivés tant que le compte marchand Vodacom M-PESA RDC, les identifiants API, les URL de callback et le parcours de vérification officiel ne sont pas fournis et testés. Ne jamais considérer une simple redirection navigateur ou une capture d'écran comme preuve de paiement. Les callbacks devront être authentifiés, la référence fournisseur unique et le traitement idempotent.
+## Pages
+- / : site public
+- /admin.html : espace d'administration
+- /api/health : santé technique
+- /api/candidates : candidates et votes confirmés
+- /api/admin/* : API protégée par jeton
 
-## Sécurité
-Ne jamais committer les secrets, clés API ou mots de passe dans Git.
+Un retour navigateur ou une capture d'écran n'est jamais une preuve de paiement. Seule une notification serveur Vodacom authentifiée, vérifiée et idempotente pourra confirmer les votes.
